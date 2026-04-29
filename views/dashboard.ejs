@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+<h2><%= title %></h2>
+<% if (currentUser && currentUser.role !== 'admin' && reminders &&
+reminders.length > 0) { %>
+ <div class="card reminder-box">
+ <h3>Reminders</h3>
+ <% reminders.forEach(msg => { %>
+ <p><%= msg %></p>
+ <% }) %>
+ </div>
+<% } %>
+<% if (currentUser && currentUser.role === 'admin') { %>
+ <div class="stats-grid">
+ <div class="card"><h3>Total Books</h3><p><%= stats.booksCount %></p></div>
+ <div class="card"><h3>Total Users</h3><p><%= stats.usersCount %></p></div>
+ <div class="card"><h3>Active Issues</h3><p><%= stats.activeIssues %></p></
+div>
+ <div class="card"><h3>Fine Records</h3><p><%= stats.finesCount %></p></div>
+ </div>
+<% } else { %>
+ <div class="card">
+ <h3>Available Books</h3>
+ <% if (books.length === 0) { %>
+ <p>No books available.</p>
+ <% } else { %>
+ <table>
+ <tr>
+ <th>Book Name</th>
+ <th>Author</th>
+ <th>Department</th>
+ <th>Available</th>
+ </tr>
+ <% books.forEach(book => { %>
+ <tr>
+ <td><%= book.bookName %></td>
+ <td><%= book.author %></td>
+ <td><%= book.department %></td>
+ <td><%= book.availableQuantity %></td>
+ </tr>
+ <% }) %>
+ </table>
+<% } %>
+ </div>
+<% } %>
+<%- include('partials/footer') %>

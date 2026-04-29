@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<div class="form-card">
+ <h2>Issue Book</h2>
+ <% if (error) { %>
+ <p class="error"><%= error %></p>
+ <% } %>
+ <form action="/admin/issue" method="POST">
+ <label>Select User</label>
+ <select name="userId" required>
+ <option value="">Choose User</option>
+ <% users.forEach(user => { %>
+ <option value="<%= user._id %>"><%= user.name %> - <%= user.category
+%></option>
+ <% }) %>
+ </select>
+ <label>Select Book</label>
+ <select name="bookId" required>
+ <option value="">Choose Book</option>
+ <% books.forEach(book => { %>
+ <option value="<%= book._id %>"><%= book.bookName %> (Available: <%= book.availableQuantity %>)</option>
+ <% }) %>
+ </select>
+ <label>Issue Date</label>
+ <input type="date" name="issueDate" required>
+ <button type="submit" class="btn">Issue Book</button>
+ </form>
+</div>
+<%- include('partials/footer') %>

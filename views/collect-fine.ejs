@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+<h2>Fine Details</h2>
+<div class="form-card">
+ <h3>Manual Fine Collection</h3>
+ <form action="/admin/fine/add" method="POST">
+ <label>Issue ID</label>
+ <input type="text" name="issueId" required>
+ <label>Amount</label>
+ <input type="number" name="amount" required>
+ <label>Collected Date</label>
+ <input type="date" name="collectedDate" required>
+ <label>Notes</label>
+ <textarea name="notes"></textarea>
+ <button type="submit" class="btn">Add Fine</button>
+ </form>
+</div>
+<div class="card">
+ <table>
+ <tr>
+ <th>User</th>
+ <th>Book</th>
+ <th>Amount</th>
+ <th>Late Days</th>
+ <th>Rate/Day</th>
+ <th>Date</th>
+ </tr>
+ <% fines.forEach(fine => { %>
+ <tr>
+ <td><%= fine.user ? fine.user.name : '' %></td>
+ <td><%= fine.issue && fine.issue.book ? fine.issue.book.bookName : ''
+%></td>
+ <td><%= fine.amount %></td>
+ <td><%= fine.lateDays %></td>
+ <td><%= fine.fineRate %></td>
+ <td><%= new Date(fine.collectedDate).toDateString() %></td>
+ </tr>
+ <% }) %>
+ </table>
+</div>
+<%- include('partials/footer') %>

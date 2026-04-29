@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<h2><%= title %></h2>
+<a href="/admin/book/add" class="btn">Add New Book</a>
+<div class="card mt-20">
+ <table>
+ <tr>
+ <th>Book Name</th>
+ <th>Total Qty</th>
+ <th>Available Qty</th>
+ <th>Rate</th>
+ <th>Total</th>
+ <th>Paid By</th>
+ <th>Action</th>
+ </tr>
+ <% books.forEach(book => { %>
+ <tr>
+ <td><%= book.bookName %></td>
+ <td><%= book.quantity %></td>
+ <td><%= book.availableQuantity %></td>
+ <td><%= book.ratePerQuantity %></td>
+ <td><%= book.totalAmount %></td>
+ <td><%= book.paidBy %></td>
+ <td><a href="/admin/book/edit/<%= book._id %>">Edit</a></td>
+ </tr>
+ <% }) %>
+ </table>
+</div>
+<%- include('partials/footer') %>

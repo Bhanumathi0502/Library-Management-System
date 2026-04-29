@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<h2>My Profile</h2>
+<div class="card profile-card">
+ <% if (user.photo) { %>
+ <img src="<%= user.photo %>" alt="profile" class="profile-img">
+ <% } else { %>
+ <div class="profile-placeholder">No Photo</div>
+ <% } %>
+ <p><strong>User ID:</strong> <%= user.userId %></p>
+ <p><strong>Name:</strong> <%= user.name %></p>
+ <p><strong>Email:</strong> <%= user.email %></p>
+ <p><strong>Phone:</strong> <%= user.phone %></p>
+ <p><strong>Category:</strong> <%= user.category %></p>
+</div>
+<div class="form-card">
+ <h3>Edit Profile</h3>
+ <form action="/user/profile/edit" method="POST" enctype="multipart/form-data">
+ <label>Name</label>
+ <input type="text" name="name" value="<%= user.name %>" required>
+ <label>Phone</label>
+ <input type="text" name="phone" value="<%= user.phone %>" required>
+ <label>Change Photo</label>
+ <input type="file" name="photo">
+ <p class="note">Email and User ID cannot be changed.</p>
+ <button type="submit" class="btn">Update Profile</button>
+ </form>
+</div>
+<%- include('partials/footer') %>

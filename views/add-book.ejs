@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+
+<div class="form-card">
+  <h2><%= editBook ? 'Update Book' : 'Add New Book' %></h2>
+
+  <% if (error) { %>
+    <p class="error"><%= error %></p>
+  <% } %>
+
+  <form action="<%= editBook ? '/admin/book/edit/' + editBook._id + '?_method=PUT' : '/admin/book/add' %>" method="POST">
+    <label>Book Name</label>
+    <input
+      type="text"
+      name="bookName"
+      value="<%= editBook ? editBook.bookName : '' %>"
+      required
+    >
+
+    <label>Quantity</label>
+    <input
+      type="number"
+      name="quantity"
+      value="<%= editBook ? editBook.quantity : '' %>"
+      required
+    >
+
+    <label>Payment Date</label>
+    <input
+      type="date"
+      name="paymentDate"
+      value="<%= editBook ? new Date(editBook.paymentDate).toISOString().split('T')[0] : '' %>"
+      required
+    >
+
+    <label>Rate Per Quantity</label>
+    <input
+      type="number"
+      name="ratePerQuantity"
+      value="<%= editBook ? editBook.ratePerQuantity : '' %>"
+      required
+    >
+
+    <label>Paid By</label>
+    <input
+      type="text"
+      name="paidBy"
+      value="<%= editBook ? editBook.paidBy : '' %>"
+      required
+    >
+
+    <label>Author</label>
+    <input
+      type="text"
+      name="author"
+      value="<%= editBook ? editBook.author : '' %>"
+    >
+
+    <label>Department</label>
+    <input
+      type="text"
+      name="department"
+      value="<%= editBook ? editBook.department : '' %>"
+    >
+
+    <button type="submit" class="btn">
+      <%= editBook ? 'Update Book' : 'Add Book' %>
+    </button>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

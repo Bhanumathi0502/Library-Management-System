@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+<h2><%= title %></h2>
+<div class="card">
+ <table>
+ <tr>
+ <th>User</th>
+ <th>Book</th>
+ <th>Issue Date</th>
+ <th>Due Date</th>
+ <th>Actual Return</th>
+ <th>Status</th>
+ </tr>
+ <% issues.forEach(item => { %>
+ <tr>
+ <td><%= item.user ? item.user.name : currentUser.name %></td>
+ <td><%= item.book ? item.book.bookName : '' %></td>
+ <td><%= new Date(item.issueDate).toDateString() %></td>
+ <td><%= new Date(item.bookReturnDate).toDateString() %></td>
+ <td><%= item.actualReturnDate ? new
+Date(item.actualReturnDate).toDateString() : '-' %></td>
+ <td><%= item.status %></td>
+ </tr>
+ <% }) %>
+ </table>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<div class="form-card">
+ <h2>Return Book</h2>
+ <% if (error) { %>
+ <p class="error"><%= error %></p>
+ <% } %>
+ <form action="/admin/return" method="POST">
+ <label>Select Issued Record</label>
+ <select name="issueId" required>
+ <option value="">Choose Issue Record</option>
+ <% issues.forEach(item => { %>
+ <option value="<%= item._id %>">
+ <%= item.user.name %> - <%= item.book.bookName %> - Due: <%= new
+Date(item.bookReturnDate).toDateString() %>
+ </option>
+ <% }) %>
+ </select>
+ <label>Actual Return Date</label>
+ <input type="date" name="actualReturnDate" required>
+ <button type="submit" class="btn">Return Book</button>
+ </form>
+</div>
+<%- include('partials/footer') %>
